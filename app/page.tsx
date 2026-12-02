@@ -25,7 +25,7 @@ export default async function Home() {
         )}
         {sample && isDbConfigured() && (
           <p className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            Datos de muestra: agrega el catálogo real en Admin.
+            Datos de muestra: el catálogo real aún no está cargado.
           </p>
         )}
       </section>

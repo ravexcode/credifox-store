@@ -19,8 +19,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="flex items-center gap-4 text-sm font-medium">
               <Link href="/" className="hover:text-credifox-600">Catálogo</Link>
-              <Link href="/pos" className="hover:text-credifox-600">POS</Link>
-              <Link href="/admin" className="hover:text-credifox-600">Admin</Link>
             </nav>
           </div>
         </header>
