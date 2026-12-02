@@ -62,8 +62,8 @@ export default function CatalogClient({ products }: { products: Product[] }) {
         <p className="mt-8 text-center text-ink-500">No encontramos productos con ese filtro.</p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => (
-            <ProductCard key={p.id} product={p} />
+          {filtered.map((p, i) => (
+            <ProductCard key={p.id} product={p} priority={i === 0} />
           ))}
         </div>
       )}

@@ -9,6 +9,8 @@ export type Product = {
   image_url: string | null;
   credit_available: boolean;
   active: boolean;
+  /** true = datos de ejemplo (seed), no catálogo real todavía. */
+  is_sample: boolean;
   variants: Variant[];
 };
 

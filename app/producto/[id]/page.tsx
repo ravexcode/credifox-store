@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct } from "@/lib/data";
@@ -15,17 +16,34 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <div>
       <Link href="/" className="text-sm font-medium text-credifox-600">← Volver al catálogo</Link>
       <div className="mt-4 grid gap-8 md:grid-cols-2">
-        <div className="flex items-center justify-center rounded-2xl border border-line bg-credifox-50 p-10">
-          <div className="text-center">
-            <p className="text-6xl">📱</p>
-            <p className="mt-4 text-sm text-ink-500">{product.brand} {product.model}</p>
-          </div>
+        <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-credifox-50">
+          {product.image_url ? (
+            <Image
+              src={product.image_url}
+              alt={product.name}
+              width={768}
+              height={960}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              priority
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="p-10 text-center">
+              <p className="text-6xl">📱</p>
+              <p className="mt-4 text-sm text-ink-500">{product.brand} {product.model}</p>
+            </div>
+          )}
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{product.brand}</p>
           <h1 className="mt-1 text-3xl font-bold">{product.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {product.credit_available && <CreditBadge />}
+            {product.is_sample && (
+              <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
+                Datos de ejemplo
+              </span>
+            )}
             <span className={stock > 0 ? "text-sm font-medium text-emerald-700" : "text-sm font-medium text-red-700"}>
               {stock > 0 ? `Disponible (${stock} en tienda)` : "Agotado"}
             </span>

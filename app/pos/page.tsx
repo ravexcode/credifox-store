@@ -1,6 +1,7 @@
 import { getProducts, getRecentSales } from "@/lib/data";
 import { isDbConfigured } from "@/lib/db";
 import PosForm from "@/components/PosForm";
+import AgentPanel from "@/components/AgentPanel";
 
 export const instant = false;
 
@@ -18,6 +19,7 @@ export default async function PosPage() {
       <div className="mt-6">
         <PosForm products={products} sales={sales} dbConfigured={dbConfigured} />
       </div>
+      <AgentPanel />
     </div>
   );
 }

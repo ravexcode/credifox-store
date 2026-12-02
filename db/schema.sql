@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS products (
   image_url       TEXT,
   credit_available BOOLEAN NOT NULL DEFAULT false, -- true => "Disponible a crédito"
   active          BOOLEAN NOT NULL DEFAULT true,
+  is_sample       BOOLEAN NOT NULL DEFAULT false, -- true = datos de ejemplo (seed)
   created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );

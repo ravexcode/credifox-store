@@ -15,7 +15,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="border-b border-line">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
             <Link href="/" className="flex items-center gap-2">
-              <Image src="/credifox-logo.png" alt="Credifox" width={140} height={60} priority />
+              <Image src="/credifox-symbol.png" alt="" width={32} height={32} className="h-8 w-8" priority />
+              <span className="text-lg font-bold leading-none">Credifox</span>
             </Link>
             <nav className="flex items-center gap-4 text-sm font-medium">
               <Link href="/" className="hover:text-credifox-600">Catálogo</Link>

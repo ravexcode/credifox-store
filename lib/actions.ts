@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getSql } from "./db";
+import { uploadProductImage } from "./blobs";
 
 /**
  * Server actions del POS y del admin. Escriben SOLO en NeonDB.
@@ -100,7 +101,23 @@ export async function saveProduct(formData: FormData) {
   const category = String(formData.get("category") ?? "telefono");
   const description = String(formData.get("description") ?? "").trim();
   const creditAvailable = formData.get("credit_available") === "on";
-  const imageUrl = String(formData.get("image_url") ?? "").trim() || null;
+  // Imagen: si se subió un archivo, va al bucket (Netlify Blobs) y esa es
+  // la image_url. Si no, se usa la URL pegada en el campo de texto.
+  let imageUrl = String(formData.get("image_url") ?? "").trim() || null;
+  const imageFile = formData.get("image_file");
+  if (imageFile instanceof File && imageFile.size > 0) {
+    try {
+      imageUrl = await uploadProductImage(imageFile);
+    } catch (e) {
+      return {
+        ok: false,
+        error:
+          e instanceof Error
+            ? e.message
+            : "No se pudo subir la imagen al bucket.",
+      };
+    }
+  }
   if (!name || !brand || !model) {
     return { ok: false, error: "Nombre, marca y modelo son obligatorios." };
   }

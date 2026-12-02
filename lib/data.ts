@@ -19,6 +19,7 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image_url: null,
     credit_available: true,
     active: true,
+    is_sample: true,
     variants: [
       { id: "sample-1-v1", product_id: "sample-1", label: "128 GB / Negro", imei: null, stock: 4 },
       { id: "sample-1-v2", product_id: "sample-1", label: "256 GB / Azul", imei: null, stock: 2 },
@@ -35,6 +36,7 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image_url: null,
     credit_available: true,
     active: true,
+    is_sample: true,
     variants: [
       { id: "sample-2-v1", product_id: "sample-2", label: "256 GB / Azul", imei: null, stock: 3 },
     ],
@@ -50,6 +52,7 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image_url: null,
     credit_available: false,
     active: true,
+    is_sample: true,
     variants: [
       { id: "sample-3-v1", product_id: "sample-3", label: "256 GB / Negro", imei: null, stock: 5 },
     ],
@@ -65,6 +68,7 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image_url: null,
     credit_available: true,
     active: true,
+    is_sample: true,
     variants: [
       { id: "sample-4-v1", product_id: "sample-4", label: "128 GB / Medianoche", imei: null, stock: 1 },
     ],
@@ -80,6 +84,7 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image_url: null,
     credit_available: false,
     active: true,
+    is_sample: true,
     variants: [
       { id: "sample-5-v1", product_id: "sample-5", label: "9H / Genérica", imei: null, stock: 20 },
     ],
@@ -95,6 +100,7 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image_url: null,
     credit_available: true,
     active: true,
+    is_sample: true,
     variants: [
       { id: "sample-6-v1", product_id: "sample-6", label: "128 GB / Verde", imei: null, stock: 2 },
     ],
@@ -110,7 +116,7 @@ export async function getProducts(): Promise<Product[]> {
   if (!sql) return SAMPLE_PRODUCTS;
   const rows = await sql`
     SELECT p.id, p.name, p.brand, p.model, p.category, p.description,
-           p.specs, p.image_url, p.credit_available, p.active,
+           p.specs, p.image_url, p.credit_available, p.active, p.is_sample,
            v.id AS variant_id, v.label AS variant_label, v.imei, v.stock
     FROM products p
     LEFT JOIN variants v ON v.product_id = p.id
@@ -132,6 +138,7 @@ export async function getProducts(): Promise<Product[]> {
         image_url: (r.image_url as string | null) ?? null,
         credit_available: r.credit_available as boolean,
         active: r.active as boolean,
+        is_sample: (r.is_sample as boolean) ?? false,
         variants: [],
       });
     }
