@@ -1,19 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  reactCompiler: true,
-  output: "standalone",
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'www.telcel.com',
+  /* config options here */
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
       },
-      {
-        protocol: 'https',
-        hostname: 'fdn2.gsmarena.com',
-      },
-    ],
+    },
   },
 };
 

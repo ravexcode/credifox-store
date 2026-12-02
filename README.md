@@ -1,243 +1,67 @@
-# Credifox Store
+# Credifox — Catálogo + POS
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black)
-![React](https://img.shields.io/badge/React-19-blue)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-38BDF8)
-![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED)
+App completa en **Next.js (App Router + TypeScript + Tailwind)** con base de datos en **NeonDB (PostgreSQL)**.
 
-Credifox Store es una tienda en línea enfocada en la venta de teléfonos celulares, accesorios y productos tecnológicos.
+- **Catálogo público (`/`)**: lista y ficha de productos con búsqueda y filtro por marca y por disponibilidad a crédito. **Solo catálogo: no hay carrito, checkout ni pagos en línea, y no se muestra ningún precio en ningún lugar de la app.** Los precios solo se dan en tienda. Para crédito solo se indica `Disponible a crédito`, sin monto ni mensualidad.
+- **POS interno (`/pos`)**: herramienta de mostrador para registrar ventas en tienda (contado o crédito), con folio, descuento automático de stock y registro de abonos. No es una compra del cliente en la app.
+- **Admin (`/admin`)**: alta y baja de productos, variantes/IMEI y movimientos de inventario. El stock nunca se edita directo: solo cambia vía movimientos o ventas.
 
-La aplicación fue desarrollada con una arquitectura moderna utilizando Next.js App Router y está preparada para ejecutarse tanto localmente como mediante Docker.
+## Marca
 
----
+Blanco `#FFFFFF`, naranja principal `#F95D00`, tinta `#1A1A1E`. Lema: «Crédito claro. Teléfono nuevo hoy.» Logo aprobado en `public/credifox-logo.png`.
 
-# Tecnologías
+## Requisitos
 
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS
-- Shadcn/UI
-- Prisma ORM
-- Docker
-- PostgreSQL
+- Node.js 20+ y npm
+- Una cadena `DATABASE_URL` de Neon (proyecto `credifox`, PostgreSQL 18, región aws-us-east-1)
 
----
-
-# Características
-
-- Catálogo de productos
-- Venta de celulares
-- Venta de accesorios
-- Diseño responsive
-- Componentes reutilizables
-- Prisma ORM
-- Optimización con App Router
-- SEO Ready
-- Docker Ready
-
----
-
-# Requisitos
-
-- Node.js 22+
-- pnpm
-- Docker (Opcional)
-
----
-
-# Instalación
-
-Clonar el repositorio
+## Correr en localhost
 
 ```bash
-git clone https://github.com/ravexcode/credifox-store
+npm install
+cp .env.example .env.local   # llena DATABASE_URL con tu cadena de Neon
+psql "$DATABASE_URL" -f db/schema.sql   # crea las tablas (una sola vez)
+npm run dev                  # http://localhost:3000
+npm run build                # verificación de build
 ```
 
-Entrar al proyecto
+Sin `DATABASE_URL`, el catálogo corre con **datos de ejemplo claramente marcados** y el POS/Admin muestran que la base de datos no está conectada (las escrituras no se inventan).
+
+## Exponer en pruebas con cloudflared (temporal, nunca la dirección pública)
 
 ```bash
-cd credifox-store
+npm run dev
+cloudflared tunnel --url http://localhost:3000
 ```
 
-Instalar dependencias
+La URL temporal que da cloudflared sirve solo para revisar en un celular o compartir una revisión. Nunca se anuncia como la dirección pública.
 
-```bash
-pnpm install
-```
+## Publicar en Netlify
 
----
+1. Conecta el repositorio a Netlify.
+2. Build command: `npm run build` · Publish directory: `.next` (con el plugin oficial de Next.js para Netlify).
+3. Variable de entorno en Netlify: `DATABASE_URL` (la de producción de Neon).
+4. El dominio público es el de Netlify (propio o subdominio asignado).
 
-# Variables de entorno
-
-Crear un archivo `.env`
-
-```env
-DATABASE_URL=
-
-NEXTAUTH_SECRET=
-
-NEXTAUTH_URL=http://localhost:3000
-```
-
----
-
-# Prisma
-
-Generar cliente
-
-```bash
-pnpm prisma generate
-```
-
-Ejecutar migraciones
-
-```bash
-pnpm prisma migrate dev
-```
-
-Producción
-
-```bash
-pnpm prisma migrate deploy
-```
-
-Abrir Prisma Studio
-
-```bash
-pnpm prisma studio
-```
-
----
-
-# Ejecutar en desarrollo
-
-```bash
-pnpm dev
-```
-
-La aplicación estará disponible en
-
-```
-http://localhost:3000
-```
-
----
-
-# Ejecutar con Docker
-
-Construir
-
-```bash
-docker compose up --build
-```
-
-Segundo plano
-
-```bash
-docker compose up -d --build
-```
-
-Detener
-
-```bash
-docker compose down
-```
-
----
-
-# Scripts
-
-```bash
-pnpm dev
-```
-
-Servidor de desarrollo
-
-```bash
-pnpm build
-```
-
-Compilar producción
-
-```bash
-pnpm start
-```
-
-Iniciar producción
-
-```bash
-pnpm lint
-```
-
-Lint
-
-```bash
-pnpm prisma generate
-```
-
-Generar cliente Prisma
-
-```bash
-pnpm prisma migrate dev
-```
-
-Migraciones
-
-```bash
-pnpm prisma studio
-```
-
-Prisma Studio
-
----
-
-# Estructura
+## Estructura
 
 ```
 app/
-components/
+  page.tsx            Catálogo público
+  producto/[id]/      Ficha de producto
+  pos/                POS interno
+  admin/              Admin de catálogo e inventario
+components/           ProductCard, CatalogClient, PosForm
 lib/
-prisma/
-public/
-hooks/
-types/
+  db.ts               Cliente Neon (solo process.env.DATABASE_URL)
+  data.ts             Lecturas + datos de ejemplo
+  actions.ts          Server actions: ventas, abonos, productos, stock
+  types.ts
+db/schema.sql         Tablas: products, variants, customers, sales,
+                      sale_items, credit_contracts, abonos,
+                      inventory_movements
 ```
 
----
+## Estado actual (2026-12-02)
 
-# Stack
-
-| Tecnología | Uso |
-|------------|-----|
-| Next.js 16 | Framework |
-| App Router | Routing |
-| Tailwind CSS | Estilos |
-| Shadcn/UI | Componentes |
-| Prisma ORM | Base de datos |
-| PostgreSQL | Persistencia |
-| Docker | Contenedores |
-
----
-
-# Producción
-
-```bash
-pnpm build
-pnpm start
-```
-
-o mediante Docker
-
-```bash
-docker compose up -d
-```
-
----
-
-# Licencia
-
-Este proyecto pertenece a **Credifox**.
-
-Todos los derechos reservados.
+La app está construida y verificada en localhost, pero **la conexión a NeonDB no pudo verificarse**: el listado de proyectos de Neon devolvió una lista vacía y el proyecto `credifox` (`autumn-field-35609499`) devolvió 404, aunque el 2026-12-01 sí aparecía. Pendiente: que Jose revise si la clave de Neon sigue vigente o si el proyecto cambió de cuenta, y luego configurar `DATABASE_URL` y aplicar `db/schema.sql`.
